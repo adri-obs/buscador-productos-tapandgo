@@ -1,0 +1,59 @@
+name: Verificar y publicar BuscadorProductos
+
+on:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: Publicar version 1.0.0 en GitHub Packages
+        type: boolean
+        default: false
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  biblioteca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: "21"
+      - name: Preparar Android SDK
+        run: |
+          sdkmanager "platforms;android-37.0"
+      - name: Probar biblioteca y publicar localmente
+        run: |
+          bash ./gradlew --no-configuration-cache :componentes:jvmTest :componentes:publishToMavenLocal
+      - name: Verificar artefactos Maven
+        run: |
+          test -f ~/.m2/repository/org/tapandgo/componentes/1.0.0/componentes-1.0.0.module
+          test -f ~/.m2/repository/org/tapandgo/componentes-jvm/1.0.0/componentes-jvm-1.0.0.jar
+          find ~/.m2/repository/org/tapandgo -name "*.aar" -print -quit | grep -q .
+      - name: Compilar consumidor independiente
+        run: |
+          bash ./gradlew -p componentes/ejemplo-consumidor --no-configuration-cache compileKotlinJvm compileAndroidMain
+      - name: Guardar artefactos verificados
+        uses: actions/upload-artifact@v4
+        with:
+          name: componentes-1.0.0-maven
+          path: ~/.m2/repository/org/tapandgo/
+          if-no-files-found: error
+      - name: Publicar en GitHub Packages
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.publicar == true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash ./gradlew --no-configuration-cache :componentes:publishAllPublicationsToGitHubPackagesRepository
+      - name: Verificar consumo desde GitHub Packages
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.publicar == true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/maven-vacio"
+          bash ./gradlew -p componentes/ejemplo-consumidor --no-configuration-cache --refresh-dependencies -Dmaven.repo.local="$RUNNER_TEMP/maven-vacio" -Pgpr.repository="$GITHUB_REPOSITORY" compileKotlinJvm compileAndroidMain
