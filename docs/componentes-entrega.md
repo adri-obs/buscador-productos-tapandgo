@@ -90,3 +90,5 @@ Proyecto: TapAndGo. Coordenadas: org.tapandgo:componentes:1.0.0.
 - GitHub Actions, ejecución 50254314946: falló en la preparación del SDK, antes de compilar, porque ubuntu-latest seleccionó Ubuntu 26.04 sin sdkmanager en PATH.
 - Corrección: runner ubuntu-24.04, instalación explícita de Android SDK mediante setup-android y comprobación de sdkmanager. Se conserva la versión Maven 1.0.0; la etiqueta de reintento v1.0.0-ci2 apunta al commit corregido.
 - Publicación pendiente de verificar tras el reintento.
+
+- Segundo intento, ejecución 50254594496: SDK encontrado y actualizado; setup-android@v3 falló al pedir su paquete predeterminado obsoleto tools. Se configura packages: platform-tools expresamente para evitarlo, manteniendo instalación de android-37.0 y versión Maven 1.0.0. Reintento v1.0.0-ci3.

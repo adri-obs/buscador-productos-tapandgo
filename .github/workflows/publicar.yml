@@ -26,6 +26,8 @@ jobs:
           java-version: "21"
       - name: Instalar herramientas de Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - name: Preparar Android SDK
         run: |
           command -v sdkmanager
