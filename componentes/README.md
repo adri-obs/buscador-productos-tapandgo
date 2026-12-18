@@ -90,9 +90,9 @@ Si se trabaja dentro de TapAndGo, comprobar adicionalmente la app con `.\gradlew
 En Maven Local se esperan las publicaciones raíz, Android y JVM en
 `%USERPROFILE%\.m2\repository\org\tapandgo\`.
 
-**Estado de comprobación:** raíz y JAR publicados en el repositorio Maven de pruebas C:\workspace\tapandgo-componentes-m2. El AAR queda pendiente: el entorno restringido no permite descargar lint-gradle:32.1.1. Ejecuta la publicación normal desde tu IDE con conexión a Internet.
+**Estado de comprobación:** publicación Maven de raíz, JAR JVM y AAR Android completada en GitHub Actions. El consumidor independiente ha compilado para Android y JVM desde Maven Local, y ha verificado la resolución desde GitHub Packages con Maven Local vacío. [Ejecución exitosa](https://github.com/adri-obs/buscador-productos-tapandgo/actions/runs/50254791683).
 
-El proyecto independiente [ejemplo-consumidor](ejemplo-consumidor/) ha compilado para JVM usando los artefactos publicados en Maven local. Importa
+El proyecto independiente [ejemplo-consumidor](ejemplo-consumidor/) ha compilado para JVM y Android usando los artefactos publicados en Maven local. Importa
 exclusivamente las coordenadas Maven, sin referencia Gradle al módulo fuente:
 
 ```powershell
@@ -113,7 +113,7 @@ para ambas plataformas y conserva los artefactos como evidencia. Tras publicar, 
 selecciona «Verificar y publicar BuscadorProductos» > Run workflow y marca publicar.
 También se ejecuta al subir una etiqueta v1.0.0. Usa GITHUB_TOKEN de Actions con
 packages: write únicamente durante la publicación, sin token en el código.
-El flujo está preparado, no ejecutado aún. El procedimiento manual con PAT clásico
+El flujo se ejecutó correctamente el 18/12/2026 en la etiqueta v1.0.0-ci3. El procedimiento manual con PAT clásico
 que indica el guion sigue disponible a continuación.
 1. Crear el repositorio dedicado, por ejemplo `buscador-productos-tapandgo`.
 2. Subir el proyecto fuente (puede exportarse con `Preparar-Repositorio.ps1`).
@@ -133,7 +133,7 @@ No incluir el token en Git ni compartirlo por chat.
 ```
 
 URL que se compartirá con la clase: `https://maven.pkg.github.com/adri-obs/buscador-productos-tapandgo`.
-El repositorio propuesto todavía no se ha creado; abrir **Packages** tras la publicación y verificar 1.0.0.
+El repositorio público ya existe y la versión 1.0.0 está publicada y verificada por GitHub Actions.
 Cada consumidor usa su propio token clásico con permiso `read:packages` en su
 `gradle.properties` de usuario. Para importar remotamente:
 

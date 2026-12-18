@@ -31,12 +31,12 @@ Proyecto: TapAndGo. Coordenadas: org.tapandgo:componentes:1.0.0.
 ### 4. Empaquetar y publicar
 - [x] Gradle maven-publish configurado; CHANGELOG 1.0.0.
 - [x] Publicación Maven local de pruebas: raíz y JAR de escritorio.
-- [ ] Completar la publicación del AAR Android mediante la tarea estándar.
+- [x] AAR Android generado mediante la tarea estándar en GitHub Actions.
 - [ ] Reservar componente 9 en la hoja del reparto (Equipo, Integrantes, Estado).
 - [x] Workflow GitHub Actions preparado (pruebas, Maven Local, consumidor Android/JVM, publicación y evidencia).
-- [ ] Crear repositorio GitHub dedicado y subir proyecto.
-- [ ] Token clásico write:packages/read:packages fuera de Git.
-- [ ] Publicar en GitHub Packages y verificar los tres artefactos.
+- [x] Repositorio público dedicado creado y proyecto subido: https://github.com/adri-obs/buscador-productos-tapandgo.
+- [x] Publicación automatizada con GITHUB_TOKEN de Actions (packages: write), sin secretos en Git. El PAT clásico del procedimiento manual queda como alternativa; los consumidores externos requieren credenciales de lectura.
+- [x] Publicar las tres variantes en GitHub Packages y verificar dependencia remota.
 
 ### 5. Compartir e importar
 - [x] README con API, coordenadas y ejemplo de uso.
@@ -44,9 +44,9 @@ Proyecto: TapAndGo. Coordenadas: org.tapandgo:componentes:1.0.0.
 - [x] Instrucciones mavenLocal, GitHub Packages e includeBuild.
 - [x] Consumidor JVM compilado con la publicación Maven por coordenadas, sin dependencia al proyecto fuente.
 - [x] Consumidor Android y JVM compilados con includeBuild como alternativa local.
-- [ ] Consumidor Android desde AAR publicado.
+- [x] Consumidor Android desde AAR: compilación desde Maven Local y resolución desde GitHub Packages verificadas.
 - [x] Adjuntar captura real al README.
-- [ ] Compartir URL real del repositorio y coordenadas; lectores con token propio.
+- [x] Documentar URL real del repositorio y coordenadas; lectores con token propio. Compartir con profesora/clase según el procedimiento de entrega.
 
 ## Verificación manual
 1. Abrir la app de escritorio, entrar como lucia/1234 e ir a Catálogo.
@@ -78,7 +78,7 @@ Proyecto: TapAndGo. Coordenadas: org.tapandgo:componentes:1.0.0.
 - Consumidor Android y JVM: BUILD SUCCESSFUL con includeBuild. El workflow incluye una segunda compilación desde GitHub Packages con Maven Local vacío después de publicar.
 
 
-## Publicación pendiente con un único paso del usuario
+## Procedimiento de publicación realizado (histórico)
 1. Crear un repositorio vacío en https://github.com/new, propietario adri-obs, nombre buscador-productos-tapandgo. No inicializar README ni .gitignore.
 2. En la copia autónoma, ejecutar git push -u origin main y git push origin v1.0.0.
 3. Revisar Actions: el tag dispara las pruebas, el empaquetado y la publicación. No marcar ninguna fase como completada hasta ver el resultado.
@@ -92,3 +92,13 @@ Proyecto: TapAndGo. Coordenadas: org.tapandgo:componentes:1.0.0.
 - Publicación pendiente de verificar tras el reintento.
 
 - Segundo intento, ejecución 50254594496: SDK encontrado y actualizado; setup-android@v3 falló al pedir su paquete predeterminado obsoleto tools. Se configura packages: platform-tools expresamente para evitarlo, manteniendo instalación de android-37.0 y versión Maven 1.0.0. Reintento v1.0.0-ci3.
+
+## 18/12/2026 — Tercer intento: PUBLICACIÓN VERIFICADA
+- Ejecución GitHub Actions n.º 3, tag v1.0.0-ci3, resultado success: https://github.com/adri-obs/buscador-productos-tapandgo/actions/runs/50254791683
+- Pruebas JVM y publishToMavenLocal: BUILD SUCCESSFUL; raíz KMP, JAR JVM y AAR Android comprobados.
+- Consumidor Maven Local: compileKotlinJvm y compileAndroidMain ejecutados, BUILD SUCCESSFUL.
+- Artefacto descargable: https://github.com/adri-obs/buscador-productos-tapandgo/actions/runs/50254791683/artifacts/17207643659
+- GitHub Packages: publishAndroidPublicationToGitHubPackagesRepository, publishJvmPublicationToGitHubPackagesRepository y publishKotlinMultiplatformPublicationToGitHubPackagesRepository completados; BUILD SUCCESSFUL.
+- Consumo remoto: Maven Local vacío, --refresh-dependencies, compileKotlinJvm y compileAndroidMain UP-TO-DATE (entradas verificadas, no recompilación desde cero); BUILD SUCCESSFUL.
+- Coordenadas org.tapandgo:componentes:1.0.0. URL https://maven.pkg.github.com/adri-obs/buscador-productos-tapandgo.
+- Queda pendiente exclusivamente la comprobación manual en dispositivos, la reserva en hoja de reparto y la entrega al profesorado. No se ha generado un PAT clásico personal, pues la publicación automatizada se realizó mediante GITHUB_TOKEN; no se ha enviado nada a la profesora.

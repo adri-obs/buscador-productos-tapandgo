@@ -15,9 +15,13 @@ Resultado: BUILD SUCCESSFUL. Compilación Android y escritorio completada.
 | ProductSearchFilterTest[jvm] | 6 | 0 | 0 |
 
 **Total: 24 pruebas, 0 fallos y 0 errores.**
-La publicación del AAR y el workflow remoto quedan pendientes.
+La publicación del AAR y el workflow remoto finalizaron correctamente el 18/12/2026.
 
 **Consumidor independiente:**
 - Maven Local: compileKotlinJvm → BUILD SUCCESSFUL (raíz + JAR reales).
 - includeBuild: compileKotlinJvm compileAndroidMain → BUILD SUCCESSFUL.
-- GitHub Packages: comprobación remota automatizada pendiente de ejecución.
+- GitHub Packages: comprobación remota automatizada completada (BUILD SUCCESSFUL).
+
+
+## Evidencia remota
+Ejecución [50254791683](https://github.com/adri-obs/buscador-productos-tapandgo/actions/runs/50254791683): todas las fases en success. Publicaciones Android, JVM y KMP confirmadas. Consumidor Maven Local compilado para ambas plataformas; consumidor remoto con Maven Local vacío y refresh-dependencies, tareas UP-TO-DATE después de verificar entradas.
