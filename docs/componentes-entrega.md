@@ -84,3 +84,9 @@ Proyecto: TapAndGo. Coordenadas: org.tapandgo:componentes:1.0.0.
 3. Revisar Actions: el tag dispara las pruebas, el empaquetado y la publicación. No marcar ninguna fase como completada hasta ver el resultado.
 4. Si la profesora exige el procedimiento manual del PDF, usar token clásico propio conforme al README para publicar y leer; nunca compartirlo.
 5. Reservar componente 9 en la hoja con los integrantes reales.
+
+## 18/12/2026 — Primera ejecución remota
+- Rama main y etiqueta v1.0.0 subidas correctamente.
+- GitHub Actions, ejecución 50254314946: falló en la preparación del SDK, antes de compilar, porque ubuntu-latest seleccionó Ubuntu 26.04 sin sdkmanager en PATH.
+- Corrección: runner ubuntu-24.04, instalación explícita de Android SDK mediante setup-android y comprobación de sdkmanager. Se conserva la versión Maven 1.0.0; la etiqueta de reintento v1.0.0-ci2 apunta al commit corregido.
+- Publicación pendiente de verificar tras el reintento.
